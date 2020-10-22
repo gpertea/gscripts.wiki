@@ -49,7 +49,7 @@ After making sure that the `run.sh` script has all the configuration variables i
 ```
 qsub -m ea -M your@email.address run.sh
 ```
-If the process is aborted due to a grid failure Remember to add a line like this to the parameters:
+If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by adding the `-resume` option to the nextflow command in the `run.sh` script and resubmitting the script with the same qsub command like above.
 
 ### Running on srv05
 A working installation is in /opt/SPEAQeasy/  The protocol is similar, only there is no need to 
@@ -58,7 +58,6 @@ A working installation is in /opt/SPEAQeasy/  The protocol is similar, only ther
 * prepare the `samples.manifest` file in `$INDIR` (using the ls2manifest.pl if needed, it's in /opt/SPEAQeasy/)
 * start the pipeline with ./run.sh
 **NOTE:** the fastq files must physically reside (not as symlinks) in a directory which is either under `$INDIR` or under the starting directory `$PWD` where `run.sh` is actually started, because otherwise docker containers will not be able to access the fastq files.
-
 
 ### Brain swap check and adding phenotype data
 This procedure is documented here: http://research.libd.org/SPEAQeasy-example/swap_speaqeasy.html
