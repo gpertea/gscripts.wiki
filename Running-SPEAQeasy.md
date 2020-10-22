@@ -71,9 +71,12 @@ If the job fails at some point (due to a grid failure, perhaps?) you can try res
 A working installation is in /opt/SPEAQeasy/  The protocol is similar, only there is no need to 
 * pick a working (starting) directory and make a copy of the main script: `cp /opt/SPEAQeasy/run_pipeline.sh run.sh`
 * edit the local copy of `run.sh` to change `$INDIR`, `$OUTDIR` as needed
-* prepare the `samples.manifest` file in `$INDIR` (using the ls2manifest.pl if needed, it's in /opt/SPEAQeasy/)
-* start the pipeline with ./run.sh
+* prepare the `samples.manifest` file in `$INDIR` (using the `ls2manifest.pl` if needed, it's in /opt/SPEAQeasy/)
+* start the pipeline with `./run.sh &`
+
 **NOTE:** the fastq files must physically reside (not as symlinks) in a directory which is either under `$INDIR` or under the starting directory `$PWD` where `run.sh` is actually started, because otherwise docker containers will not be able to access the fastq files.
+
+Also note that (quoting Nick) nextflow will run as many samples in parallel as it can given the available hardware resources, there is only a lower limit of 8 CPUs but otherwise the pipeline will process many samples in parallel by default.
 
 ### Brain swap check and adding phenotype data
 This procedure is documented here: http://research.libd.org/SPEAQeasy-example/swap_speaqeasy.html
