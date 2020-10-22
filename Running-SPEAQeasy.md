@@ -11,7 +11,7 @@ The above will prompt for username/password since that repository is private. A 
 ```
 git clone ssh://git@github.com/LieberInstitute/SPEAQeasy
 ```
-If any of the above fail or are inconvenient, I have a recent copy installed in this directory: 
+If the above are inconvenient at this time, there is a recent working copy installed in this directory: 
 ```
 /dcl02/lieber/ajaffe/gpertea/SPEAQeasy
 ```
