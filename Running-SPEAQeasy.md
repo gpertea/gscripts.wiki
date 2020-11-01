@@ -20,14 +20,15 @@ If the above are inconvenient at this time, there is a recent working copy insta
 I found necessary to have the following `module use` command in the `~/.bashrc` file, otherwise various modules of the pipeline may fail due to the inability to load the specific LIBD modules:
 ```
 if [[ $HOSTNAME == compute-* ]]; then
-  module use /jhpce/shared/jhpce/modulefiles/libd  
+  module use /jhpce/shared/jhpce/modulefiles/libd
+  module load conda_R/3.6.x
 fi
 ```
 Additionally at the time of this writing, the module `conda_R/3.6.x` is being used and the JHPCE user is expected to have the packages `jaffelab` and `BSgenome.Hsapiens.UCSC.hg38` in that version of R. Steps to prepare that before the first run:
 * start a qrsh session and load the module:
 ```
 qrsh
-module load conda_R/3.6.x
+module load conda_R/3.6.x #should not be needed as `~/.bashrc` should already do that
 ```
 * start R and install the required packages like this:
 ```
