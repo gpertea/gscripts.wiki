@@ -37,8 +37,11 @@ module load conda_R/3.6.x #should not be needed as `~/.bashrc` should already do
  install_github('LieberInstitute/jaffelab')
  BiocManager::install('BSgenome.Hsapiens.UCSC.hg38')
 ```
-
-
+For mouse data and using **mm10** annotation, the following packages must be installed:
+```
+ BiocManager::install('org.Mm.eg.db')
+ BiocManager::install('BSgenome.Mmusculus.UCSC.mm10')
+```
 
 #### Preparing the input data
 The pipeline only uses the initial working (starting) directory to create some log files, while the *real* working and output directories are specified in the main script that should be run (submitted with qsub as described below). This script should be a modified copy of the `run_pipeline_jhpce.sh` script which is included with the SPEAQeasy distribution. I made a slightly modified template from that called `run_pipeline.sh` which streamlines (for me) the way I prefer to run it, by placing the variables that should be modified at the top of the file and using a specific directory structure (the working and results directories share the same parent directory in the `$OUTDIR` variable). 
