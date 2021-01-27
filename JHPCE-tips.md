@@ -1,5 +1,5 @@
 ## Running Shiny apps on JHPCE
-This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides an web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that).
+This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that).
 
 After getting a **qrsh** session, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option, if the default port is taken already (e.g. by another user running a shiny app on the same compute node.)
 
