@@ -1,7 +1,7 @@
 ## Running Shiny apps on JHPCE
 This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that but there are many other ways to get a ssh client or tunnel working on Windows).
 
-The JHPCE environment assumed here is one with a `conda_R` module loaded and the `shiny` package was installed already (I noticed that `conda_R/4.0.x` already has the `shiny` package installed in its system library).
+The JHPCE environment assumed here is one with a `conda_R` module loaded and the `shiny` package installed (I noticed that `conda_R/4.0.x` already has the `shiny` package installed in its system library).
 After getting a **qrsh** session, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option.
 
 For example, if `qrsh` assigned node `compute-086`, take note of this compute node name for later, and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
