@@ -1,10 +1,10 @@
 ## Running Shiny apps on JHPCE
-This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that).
+This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that but there are many other ways to get a ssh client or tunnel working on Windows).
 
-The JHPCE environment assumed here is one that where a `conda_R` module was loaded  the `shiny` 
+The JHPCE environment assumed here is one with a `conda_R` module loaded and the `shiny` package was installed already (I noticed that `conda_R/4.0.x` already has the `shiny` package installed in its system library)
 After getting a **qrsh** session, and installing the `shiny` package in the R loaded with conda_R, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option, if the default port is taken already (e.g. by another user running a shiny app on the same compute node.)
 
-For example, if `qrsh` assign node `compute-086`, make note of the compute node name and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
+For example, if `qrsh` assigned node `compute-086`, make note of the compute node name for later, and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
 ```R
  > library('shiny')
  > runExample("03_reactivity", host="0.0.0.0")
@@ -21,7 +21,7 @@ Error: no DISPLAY environment variable specified
 ```
 This message can be ignored -- the shiny app is still running actually, and we'll tunnel it through ssh to your local browser instead, which obviously is much more responsive than a remote browser. 
 
-In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace 5792 with the port was showin in the `Listening on http://0.0.0.0:....` message earlier):
+In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace `computer-086` with the compute node name you got for your `qrsh` session where you started the shiny app, and replace 5792 with the port was shown in the `Listening on http://0.0.0.0:....` message):
 ```
  ssh -N -L 5792:compute-086.cm.cluster:5792 user@jhpce-transfer01.jhsph.edu
 ```
