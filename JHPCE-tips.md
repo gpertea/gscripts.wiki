@@ -11,7 +11,7 @@ For example, if `qrsh` assigned node `compute-086`, take note of this compute no
 
 Listening on http://0.0.0.0:5792
 ```
-The first message shown when the shiny app is started is `Listening on http://0.0.0.0:....` as shown above. Take note of the port number shown there (5792 in this example).
+Take note of the port number shown in the `Listening on http://0.0.0.0:....` message (5792 in this example).
 
 If you started your ssh and qrsh session with X11 display forwarding (unlikely), a remote browser window may popup - just close that, it is not pleasant to work on a remote browser through X11 forwarding (too laggy). If X11 display forwarding is not active an error message like this may appear:
 ```
