@@ -1,17 +1,17 @@
 ## Running Shiny apps on JHPCE
 This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that but there are many other ways to get a ssh client or tunnel working on Windows).
 
-The JHPCE environment assumed here is one with a `conda_R` module loaded and the `shiny` package was installed already (I noticed that `conda_R/4.0.x` already has the `shiny` package installed in its system library)
-After getting a **qrsh** session, and installing the `shiny` package in the R loaded with conda_R, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option, if the default port is taken already (e.g. by another user running a shiny app on the same compute node.)
+The JHPCE environment assumed here is one with a `conda_R` module loaded and the `shiny` package was installed already (I noticed that `conda_R/4.0.x` already has the `shiny` package installed in its system library).
+After getting a **qrsh** session, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option.
 
-For example, if `qrsh` assigned node `compute-086`, make note of the compute node name for later, and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
+For example, if `qrsh` assigned node `compute-086`, take note of this compute node name for later, and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
 ```R
  > library('shiny')
  > runExample("03_reactivity", host="0.0.0.0")
 
 Listening on http://0.0.0.0:5792
 ```
-The first message shown when the shiny app is started is the `Listening on ...` as shown above. Make note of the port number shown there (5792 in this example).
+The first message shown when the shiny app is started is the `Listening on ...` as shown above. Take note of the port number shown there (5792 in this example).
 
 If you started your ssh and qrsh session with X11 display forwarding (unlikely), a remote browser window may popup - just close that, it is not pleasant to work on a remote browser through X11 forwarding (too laggy). If X11 display forwarding is not active an error message like this may appear:
 ```
@@ -19,9 +19,9 @@ Failed to open connection to "session" message bus: Unable to autolaunch a dbus-
 Running without a11y support!
 Error: no DISPLAY environment variable specified
 ```
-This message can be ignored -- the shiny app is still running actually, and we'll tunnel it through ssh to your local browser instead, which obviously is much more responsive than a remote browser. 
+This message can be safely ignored -- the shiny app is still running actually, and we'll tunnel it through ssh to your local browser instead, which obviously is much more responsive than a remote browser. 
 
-In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace `computer-086` with the compute node name you got for your `qrsh` session where you started the shiny app, and replace 5792 with the port was shown in the `Listening on http://0.0.0.0:....` message):
+In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace `computer-086` with the compute node name you got for your `qrsh` session where you started the shiny app, and replace 5792 with the port was shown in the `Listening on http://0.0.0.0:....` message; also obviously replace _user_ with your cluster username):
 ```
  ssh -N -L 5792:compute-086.cm.cluster:5792 user@jhpce-transfer01.jhsph.edu
 ```
@@ -69,8 +69,9 @@ The command prompt will not come back - the jupyter lab server is currently runn
 
 On your local computer, in a terminal start a SSH tunnel to that specific compute node like this (make sure to use the same compute node identifier you got at step 1, `compute-096` in this example):
 ```
- ssh -N -L 15432:compute-096.cm.cluster:15432 ''user''@jhpce-transfer01.jhsph.edu
+ ssh -N -L 15432:compute-096.cm.cluster:15432 user@jhpce-transfer01.jhsph.edu
 ```
+(replace _user_ with your login name on the cluster, of course).
 The tunnel can go through the JHPCE login or the transfer node, but I suggest using the transfer node since there could be a lot of data being transferred through the tunnel and the login node might complain, and in general the login node could be slower and more loaded with users. 
 
 There might be a warning/error message that can be ignored if it looks like this (as it refers to IPv6 and we do not care about): 
