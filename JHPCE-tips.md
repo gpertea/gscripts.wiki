@@ -1,18 +1,32 @@
 ## Running Shiny apps on JHPCE
 This little tutorial shows how to run a shiny app server on a JHPCE node in a terminal (no X11 required) and use your local browser to access that shiny app locally through a ssh tunnel. Besides a web browser, a requirement for the local computer (your laptop or desktop PC) is to have a terminal with a working ssh client or any another ssh client software that is able to start a ssh tunnel (on Windows one can use `putty` for that).
 
-After getting a **qrsh** session, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option, if the default port is taken already (e.g. by another user running a shiny app on the same compute node.)
+The JHPCE environment assumed here is one that where a `conda_R` module was loaded  the `shiny` 
+After getting a **qrsh** session, and installing the `shiny` package in the R loaded with conda_R, run the shiny app with the option `host="0.0.0.0"`. Optionally, a different port can be selected with the `port=` option, if the default port is taken already (e.g. by another user running a shiny app on the same compute node.)
 
 For example, if `qrsh` assign node `compute-086`, make note of the compute node name and start a shiny app like this (I'm using the `runExample()` function here which takes the same parameters as `runApp()`):
 ```R
  > library('shiny')
  > runExample("03_reactivity", host="0.0.0.0")
+
+Listening on http://0.0.0.0:5792
 ```
-Then in a _local_ terminal (on your laptop or desktop PC), start a ssh tunnel through the transfer node (replace 7564 with the port you set if you changed the default port):
+The first message shown when the shiny app is started is the `Listening on ...` as shown above. Make note of the port number shown there (5792 in this example).
+
+If you started your ssh and qrsh session with X11 display forwarding (unlikely), a remote browser window may popup - just close that, it is not pleasant to work on a remote browser through X11 forwarding (too laggy). If X11 display forwarding is not active an error message like this may appear:
 ```
- ssh -N -L 7564:compute-086.cm.cluster:7564 user@jhpce-transfer01.jhsph.edu
+Failed to open connection to "session" message bus: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
+Running without a11y support!
+Error: no DISPLAY environment variable specified
 ```
-If the tunnel started successfully, then on your local computer start a browser session and point your browser to http://localhost:7564/
+This message can be ignored -- the shiny app is still running actually, and we'll tunnel it through ssh to your local browser instead, which obviously is much more responsive than a remote browser. 
+
+In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace 5792 with the port was showin in the `Listening on http://0.0.0.0:....` message earlier):
+```
+ ssh -N -L 5792:compute-086.cm.cluster:5792 user@jhpce-transfer01.jhsph.edu
+```
+If the tunnel started successfully, then on your computer start a local browser session and point it to address: http://localhost:5792/
+(again, replace 5792 in this example with whatever port was shown in the `Listening on http://0.0.0.0:....` message when the shiny app was started)
 
 ## Running JupyterLab for R and Python on JHPCE
 In the following instructions, the term ''"local"'' refers to the computer you are working on, the desktop/laptop where you can run a browser comfortably and where you can also run a terminal with a ssh client or otherwise start a ssh tunnel (e.g. use 'putty' on Windows if you don't have a cygwin, MSYS2 or WSL setup). The term _"remote"_ as employed below refers to the JHPCE cluster machines (compute, login or transfer nodes).
