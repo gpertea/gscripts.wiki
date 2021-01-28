@@ -21,7 +21,7 @@ Error: no DISPLAY environment variable specified
 ```
 This message can be safely ignored -- the shiny app is still running actually, and we'll tunnel it through ssh to your local browser instead, which obviously is much more responsive than a remote browser. 
 
-In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace `computer-086` with the compute node name you got for your `qrsh` session where you started the shiny app, and replace 5792 with the port was shown in the `Listening on http://0.0.0.0:....` message; also obviously replace _user_ with your cluster username):
+In order to accomplish that, in a _local_ terminal (on your laptop or desktop PC) start a ssh tunnel through the transfer node with the following ssh command (replace `computer-086` with the compute node name you got for your `qrsh` session where you started the shiny app, and replace 5792 with the port was shown in the `Listening on http://0.0.0.0:....` message; also obviously replace _user_ with your JHPCE login name):
 ```
  ssh -N -L 5792:compute-086.cm.cluster:5792 user@jhpce-transfer01.jhsph.edu
 ```
