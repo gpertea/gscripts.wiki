@@ -29,7 +29,7 @@ If the tunnel started successfully, then on your computer start a local browser 
 (again, replace 5792 in this example with whatever port was shown in the `Listening on http://0.0.0.0:....` message when the shiny app was started)
 
 ## Running JupyterLab for R and Python on JHPCE
-In the following instructions, the term ''"local"'' refers to the computer you are working on, the desktop/laptop where you can run a browser comfortably and where you can also run a terminal with a ssh client or otherwise start a ssh tunnel (e.g. use 'putty' on Windows if you don't have a cygwin, MSYS2 or WSL setup). The term _"remote"_ as employed below refers to the JHPCE cluster machines (compute, login or transfer nodes).
+In the following instructions, the term _"local"_ refers to the computer you are physically in front of, the desktop/laptop where you can run a web browser comfortably and where you can also run a terminal with a ssh client or otherwise start a ssh tunnel, while the term _"remote"_ as employed below refers to the JHPCE cluster machines (compute, login or transfer nodes).
 
 ### Setup (only needed once)
 I tested this with module `conda_R/3.6.x` but with `conda_R/4.0.x` should work just the same.
