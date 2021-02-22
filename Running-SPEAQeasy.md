@@ -72,7 +72,7 @@ qsub -m ea -M your@email.address run.sh
 If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by adding the `-resume` option to the nextflow command in the `run.sh` script and resubmitting the script with the same qsub command like above.
 
 ### Running on srv05
-A working installation is in /opt/SPEAQeasy/ which uses docker containers. There is also a /opt/spqz installation which does not use docker but run the software directly and I recommend using this one instead. The protocol is similar but a bit simplified, the suggested steps are:
+A working installation is in /opt/SPEAQeasy/ which uses docker containers. There is also a **/opt/spqz** installation which does not use docker but runs the software directly and I recommend using this one instead, as the docker version will create some files owned by root. The protocol is similar with the above but a bit simplified, the suggested steps are:
 * pick a working directory and make a copy of the main script: `cp /opt/spqz/run.sh .`
 * the output directory (`results`) is going to be created in this working directory
 * place the `samples.manifest` file in this working directory
