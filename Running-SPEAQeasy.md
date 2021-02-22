@@ -57,7 +57,7 @@ cp /dcl01/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
 
 * prepare the `samples.manifest` file in this same working directory (see below notes about easy creation of this file)
 * edit the 'run.sh' file to specify the desired values for variables `STRAND`, `STYPE`, `REF` at the top of the file. 
-* the run the pipeline (assuming you're on a JHPCE login node):
+* run the pipeline (assuming you're on a JHPCE login node):
 ```
 qsub -m ea -M your@email.address ./run.sh
 ```
