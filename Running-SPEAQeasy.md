@@ -44,13 +44,22 @@ For mouse data and using **mm10** annotation, the following packages must be ins
 ```
 
 #### Preparing the input data
-The pipeline only uses the initial working (starting) directory to create some log files, while the *real* working and output directories are specified in the main script that should be run (submitted with qsub as described below). This script should be a modified copy of the `run_pipeline_jhpce.sh` script which is included with the SPEAQeasy distribution. I made a slightly modified template from that called `run_pipeline.sh` which streamlines (for me) the way I prefer to run it, by placing the variables that should be modified at the top of the file and using a specific directory structure (the working and results directories share the same parent directory in the `$OUTDIR` variable). 
+The pipeline only uses the initial working (starting) directory to create some log files, while the *real* working and output directories are specified in the main script that should be run (submitted with qsub as described below). This script should be a modified copy of the `run_pipeline_jhpce.sh` script which is included with the SPEAQeasy distribution. I made a slightly modified template from that, called `run_jhpce.sh` which streamlines (for me) the way I prefer to run it by placing the variables that should be modified at the top of the file and using a specific directory structure. 
 
-Pick a clean start directory (where the main log files are going to be created) and copy the script template in there:
+The default mode of operation for `run_jhpce.sh` script is using the current working directory as both the input directory (so the samples.manifest file can be placed there) and the `./results` sub-directory will be created in there with the final output of the pipeline. The `wrk` sub-directory will be also created and used for temporary/intermediate data files, can be deleted after the pipeline finished running successfully.
+
+So the steps are:
+
+* choose a working directory (which will have the `results` subdirectory) and copy the script template in there:
 ```
-cp /dcl02/lieber/ajaffe/gpertea/SPEAQeasy/run_pipeline.sh run.sh
+cp /dcl02/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
 ```
-Now edit the 'run.sh' file to specify the base output directory for the results and the working/temporary files (that's the `$OUTDIR` variable). The input directory (`$INDIR`) must be the directory containing the `samples.manifest` file, and it can even be the current working directory if you prefer, so it can be set to $PWD.
+* prepare the `samples.manifest` file in this same working directory (see below notes about easy creation of this file)
+* edit the 'run.sh' file to specify the desired values for variables `STRAND`, `STYPE`, `REF` at the top of the file. 
+* the run the pipeline (assuming you're on a JHPCE login node):
+```
+qsub -m ea -M your@email.address ./run.sh
+```
 
 The `samples.manifest` file should list all the input fastq files in a specific format, using their absolute paths. For paired reads I have a little script that creates such a file for all fastq.gz files found in multiple directories under a directory tree. This script can be found here:
 ```
@@ -63,13 +72,8 @@ The way to use this script with a bunch of `fastq.gz` files that may be into a m
 ```
 ls `pwd -P`/*/*.fastq.gz | ls2manifest.pl > samples.manifest
 ```
-* copy the newly created `samples.manifest` file into the directory in `$INDIR`
 
-After making sure that the `run.sh` script has all the configuration variables in place, run the pipeline like this (assuming you're on a JHPCE login node):
-```
-qsub -m ea -M your@email.address run.sh
-```
-If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by adding the `-resume` option to the nextflow command in the `run.sh` script and resubmitting the script with the same qsub command like above.
+If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by editing the `run.sh` script and setting the `RESUME` variable to 1 and resubmitting the script with the same qsub command as shown above.
 
 ### Running on srv05
 A working installation is in /opt/SPEAQeasy/ which uses docker containers. There is also a **/opt/spqz** installation which does not use docker but runs the software directly and I recommend using this one instead, as the docker version will create some files owned by root. The protocol is similar with the above but a bit simplified, the suggested steps are:
@@ -77,7 +81,7 @@ A working installation is in /opt/SPEAQeasy/ which uses docker containers. There
 * the output directory (`results`) is going to be created in this working directory
 * place the `samples.manifest` file in this working directory
 * edit the local copy of `run.sh` and verify/update the values of these variables as needed: 
- `STRAND`, `STYPE`, `RESUME`, `BG`
+ `STRAND`, `STYPE`, `RESUME`, `REF` (and `BG` if needed)
 * start the pipeline with `./run.sh &`
 
 Also note that (quoting Nick) nextflow will run as many samples in parallel as it can given the available hardware resources, there is only a lower limit of 8 CPUs but otherwise the pipeline will process many samples in parallel by default.
