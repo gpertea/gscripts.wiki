@@ -72,13 +72,13 @@ qsub -m ea -M your@email.address run.sh
 If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by adding the `-resume` option to the nextflow command in the `run.sh` script and resubmitting the script with the same qsub command like above.
 
 ### Running on srv05
-A working installation is in /opt/SPEAQeasy/  The protocol is similar, only there is no need to 
-* pick a working (starting) directory and make a copy of the main script: `cp /opt/SPEAQeasy/run_pipeline.sh run.sh`
-* edit the local copy of `run.sh` to change `$INDIR`, `$OUTDIR` as needed
-* prepare the `samples.manifest` file in `$INDIR` (using the `ls2manifest.pl` if needed, it's in /opt/SPEAQeasy/)
+A working installation is in /opt/SPEAQeasy/ which uses docker containers. There is also a /opt/spqz installation which does not use docker but run the software directly and I recommend using this one instead. The protocol is similar but a bit simplified, the suggested steps are:
+* pick a working directory and make a copy of the main script: `cp /opt/spqz/run.sh .`
+* the output directory (`results`) is going to be created in this working directory
+* place the `samples.manifest` file in this working directory
+* edit the local copy of `run.sh` and verify/update the values of these variables as needed: 
+ `STRAND`, `STYPE`, `RESUME`, `BG`
 * start the pipeline with `./run.sh &`
-
-**NOTE:** the fastq files must physically reside (not as symlinks) in a directory which is either under `$INDIR` or under the starting directory `$PWD` where `run.sh` is actually started, because otherwise docker containers will not be able to access the fastq files.
 
 Also note that (quoting Nick) nextflow will run as many samples in parallel as it can given the available hardware resources, there is only a lower limit of 8 CPUs but otherwise the pipeline will process many samples in parallel by default.
 
