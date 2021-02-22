@@ -44,9 +44,9 @@ For mouse data and using **mm10** annotation, the following packages must be ins
 ```
 
 #### Preparing the input data
-The pipeline only uses the initial working (starting) directory to create some log files, while the *real* working and output directories are specified in the main script that should be run (submitted with qsub as described below). This script should be a modified copy of the `run_pipeline_jhpce.sh` script which is included with the SPEAQeasy distribution. I made a slightly modified template from that, called `run_jhpce.sh` which streamlines (for me) the way I prefer to run it by placing the variables that should be modified at the top of the file and using a specific directory structure. 
+I made a slightly modified script to launch the pipeline on JHPCE called `run_jhpce.sh` which streamlines (for me) the way I prefer to run it by placing the variables that should be modified at the top of the file and using a simplified directory structure.
 
-The default mode of operation for `run_jhpce.sh` script is using the current working directory as both the input directory (so the samples.manifest file can be placed there) and the `./results` sub-directory will be created in there with the final output of the pipeline. The `wrk` sub-directory will be also created and used for temporary/intermediate data files, can be deleted after the pipeline finished running successfully.
+The default mode of operation for `run_jhpce.sh` is to use the current working directory as both the input directory (so the samples.manifest file can be placed there) and as the output base directory, as the `./results` sub-directory will be created in there with the final output of the pipeline. The `wrk` sub-directory is also created and it is used for temporary/intermediate data files, and it can be deleted after the pipeline finished running successfully.
 
 So the steps are:
 
