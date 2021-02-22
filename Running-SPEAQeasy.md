@@ -1,20 +1,15 @@
 ## Running SPEAQeasy
 
 ### On JHPCE
-
-#### Getting the code
-Normally the latest version should be pulled from GitHub somewhere on the cluster - I did it in my home directory:
-```
-git clone http://github.com/LieberInstitute/SPEAQeasy
-```
-The above will prompt for username/password since that repository is private. A better option, if you have the ssh-github authentication keys properly set up, is to use this instead:
-```
-git clone ssh://git@github.com/LieberInstitute/SPEAQeasy
-```
-If the above are inconvenient at this time, there is a recent working copy installed in this directory: 
+I installed a custom running instance in this directory:
 ```
 /dcl02/lieber/ajaffe/gpertea/SPEAQeasy
 ```
+Sometimes `dcl02` storage can be slow, in case of storage issues I also have a functional copy in this directory on dcl01:
+```
+/dcl01/lieber/ajaffe/gpertea/SPEAQeasy
+```
+
 #### JHPCE environment configuration
 
 I found necessary to have the following `module use` command in the `~/.bashrc` file, otherwise various modules of the pipeline may fail due to the inability to load the specific LIBD modules:
@@ -54,6 +49,12 @@ So the steps are:
 ```
 cp /dcl02/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
 ```
+
+Alternatively, is /dcl02/ is having issues, you can use this other copy on /dcl01/:
+```
+cp /dcl01/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
+```
+
 * prepare the `samples.manifest` file in this same working directory (see below notes about easy creation of this file)
 * edit the 'run.sh' file to specify the desired values for variables `STRAND`, `STYPE`, `REF` at the top of the file. 
 * the run the pipeline (assuming you're on a JHPCE login node):
