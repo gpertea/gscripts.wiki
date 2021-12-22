@@ -47,11 +47,6 @@ So the steps are:
 
 * choose a working directory (which will have the `results` subdirectory) and copy the script template in there:
 ```
-cp /dcl02/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
-```
-
-Alternatively, is /dcl02/ is having issues, you can use this other copy on /dcl01/:
-```
 cp /dcl01/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
 ```
 
