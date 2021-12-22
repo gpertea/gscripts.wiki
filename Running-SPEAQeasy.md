@@ -3,27 +3,23 @@
 ### On JHPCE
 I installed a custom running instance in this directory:
 ```
-/dcl02/lieber/ajaffe/gpertea/SPEAQeasy
-```
-Sometimes `dcl02` storage can be slow, in case of storage issues I also have a functional copy in this directory on dcl01:
-```
 /dcl01/lieber/ajaffe/gpertea/SPEAQeasy
 ```
 
 #### JHPCE environment configuration
 
-I found necessary to have the following `module use` command in the `~/.bashrc` file, otherwise various modules of the pipeline may fail due to the inability to load the specific LIBD modules:
+I found necessary to have the following `module use` command in the `~/.bashrc` file, otherwise various modules of the pipeline may fail due to the inability to find specific programs:
 ```
 if [[ $HOSTNAME == compute-* ]]; then
   module use /jhpce/shared/jhpce/modulefiles/libd
   module load conda_R/3.6.x
 fi
 ```
-Additionally at the time of this writing, the module `conda_R/3.6.x` is being used and the JHPCE user is expected to have the packages `jaffelab` and `BSgenome.Hsapiens.UCSC.hg38` in that version of R. Steps to prepare that before the first run:
+At the time of this writing the module `conda_R/3.6.x` is being used and the JHPCE user is expected to have the packages `jaffelab` and `BSgenome.Hsapiens.UCSC.hg38` for that version of R. Steps to prepare that before the first run:
 * start a qrsh session and load the module:
 ```
 qrsh
-module load conda_R/3.6.x #should not be needed as `~/.bashrc` should already do that
+module load conda_R/3.6.x #should not be needed as `~/.bashrc` should already have that
 ```
 * start R and install the required packages like this:
 ```
@@ -59,7 +55,7 @@ qsub -m ea -M your@email.address ./run.sh
 
 The `samples.manifest` file should list all the input fastq files in a specific format, using their absolute paths. For paired reads I have a little script that creates such a file for all fastq.gz files found in multiple directories under a directory tree. This script can be found here:
 ```
-/dcl02/lieber/ajaffe/gpertea/SPEAQeasy/ls2manifest.pl
+/dcl01/lieber/ajaffe/gpertea/SPEAQeasy/ls2manifest.pl
 ```
 The way to use this script with a bunch of `fastq.gz` files that may be into a multiple directories:
 * cd into the parent directory containing the fastq.gz files to be processed 
