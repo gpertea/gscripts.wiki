@@ -1,49 +1,40 @@
 ## Running SPEAQeasy
 
 ### On JHPCE
-I installed a custom running instance in this directory:
+I installed a customized instance of the SPEAQeasy pipeline in this directory:
 ```
-/dcl01/lieber/ajaffe/gpertea/SPEAQeasy
+/dcl02/lieber/ajaffe/gpertea/spqz/
 ```
+This was pre-configured to use Gencode 25 and hg38 main chromosomes annotation. The `run.sh` template script found in there should be copied in the working directory where the `samples.manifest` file resides.
+
 
 #### JHPCE environment configuration
 
-I found necessary to have the following `module use` command in the `~/.bashrc` file, otherwise various modules of the pipeline may fail due to the inability to find specific programs:
+In order to begin using this version of the pipeline, one has to first run the `setup_jhpce.sh` script there (only ONCE), in a `qrsh` session - because this version of the pipeline uses R 4.1.x so the user has to make sure the proper R packages are installed for that version of R. The way to do this (again, only ONCE, before the very first run of this pipeline):
+
+1) `qrsh` - to get a session on a JHPCE compute node
+
+2)  on any compute node, run: `/dcl02/lieber/ajaffe/gpertea/spqz/setup_jhpce.sh`
+
+After that, exit the qrsh session and run the newer pipeline by preparing the working directory with the `samples.manifest` file and copying `/dcl02/lieber/ajaffe/gpertea/spqz/run.sh` in that directory, and edit that copy to make sure the main parameters there are matching the samples to be processed.
+
+I also found it useful to have the following snippet in the `~/.bashrc` file on JHPCE, otherwise various modules of the pipeline may fail due to the inability to find essential programs/modules:
 ```
 if [[ $HOSTNAME == compute-* ]]; then
   module use /jhpce/shared/jhpce/modulefiles/libd
-  module load conda_R/3.6.x
+  module load conda_R/4.1.x
 fi
 ```
-At the time of this writing the module `conda_R/3.6.x` is being used and the JHPCE user is expected to have the packages `jaffelab` and `BSgenome.Hsapiens.UCSC.hg38` for that version of R. Steps to prepare that before the first run:
-* start a qrsh session and load the module:
-```
-qrsh
-module load conda_R/3.6.x #should not be needed as `~/.bashrc` should already have that
-```
-* start R and install the required packages like this:
-```
- BiocManager::install('limma')
- library('devtools')
- install_github('LieberInstitute/jaffelab')
- BiocManager::install('BSgenome.Hsapiens.UCSC.hg38')
-```
-For mouse data and using **mm10** annotation, the following packages must be installed:
-```
- BiocManager::install('org.Mm.eg.db')
- BiocManager::install('BSgenome.Mmusculus.UCSC.mm10')
-```
+#### Preparing the input data and running the pipeline
+I made a run script template `/dcl02/lieber/ajaffe/gpertea/spqz/run.sh` to be copied in the user working directory in order to launch the pipeline on JHPCE. This script has the variables that can be modified at the top of the file and uses a simplified directory structure for the output and temp-working directories - which are created in the current working directory.
 
-#### Preparing the input data
-I made a slightly modified script to launch the pipeline on JHPCE called `run_jhpce.sh` which streamlines (for me) the way I prefer to run it by placing the variables that should be modified at the top of the file and using a simplified directory structure.
-
-The default mode of operation for `run_jhpce.sh` is to use the current working directory as both the input directory (so the samples.manifest file can be placed there) and as the output base directory, as the `./results` sub-directory will be created in there with the final output of the pipeline. The `wrk` sub-directory is also created and it is used for temporary/intermediate data files, and it can be deleted after the pipeline finished running successfully.
+The default mode of operation for `run.sh` is to use the current working directory as both the input directory (so the `samples.manifest` file must be placed there) and the output base directory, as a `./results` sub-directory will be created in there with the final output of the pipeline. The `wrk` sub-directory is also created and it is used for temporary/intermediate data files, and it can be deleted after the pipeline finished running successfully.
 
 So the steps are:
 
-* choose a working directory (which will have the `results` subdirectory) and copy the script template in there:
+* create/choose a working directory (which will have the `results` subdirectory) and copy the script template in there:
 ```
-cp /dcl01/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
+cp /dcl02/lieber/ajaffe/gpertea/spqz/run.sh .
 ```
 
 * prepare the `samples.manifest` file in this same working directory (see below notes about easy creation of this file)
@@ -52,10 +43,9 @@ cp /dcl01/lieber/ajaffe/gpertea/SPEAQeasy/run_jhpce.sh run.sh
 ```
 qsub -m ea -M your@email.address ./run.sh
 ```
-
-The `samples.manifest` file should list all the input fastq files in a specific format, using their absolute paths. For paired reads I have a little script that creates such a file for all fastq.gz files found in multiple directories under a directory tree. This script can be found here:
+The `samples.manifest` file should list all the input fastq files in a specific format, using their absolute paths. For paired reads I have a little perl script that creates such a file for all fastq.gz files found in multiple directories under a directory tree. This script can be found here:
 ```
-/dcl01/lieber/ajaffe/gpertea/SPEAQeasy/ls2manifest.pl
+/dcl02/lieber/ajaffe/gpertea/spqz/ls2manifest.pl
 ```
 The way to use this script with a bunch of `fastq.gz` files that may be into a multiple directories:
 * cd into the parent directory containing the fastq.gz files to be processed 
@@ -64,10 +54,15 @@ The way to use this script with a bunch of `fastq.gz` files that may be into a m
 ```
 ls `pwd -P`/*/*.fastq.gz | ls2manifest.pl > samples.manifest
 ```
+The script expects a certain file naming scheme so it might fail if that naming scheme is not respected.
+
 
 If the job fails at some point (due to a grid failure, perhaps?) you can try resume the pipeline later by editing the `run.sh` script and setting the `RESUME` variable to 1 and resubmitting the script with the same qsub command as shown above.
 
-### Running on srv05
+
+
+
+### Running on srv05 (obsolete - 2021)
 A working installation is in /opt/SPEAQeasy/ which uses docker containers. There is also a **/opt/spqz** installation which does not use docker but runs the software directly and I recommend using this one instead, as the docker version will create some files owned by root. The protocol is similar with the above but a bit simplified, the suggested steps are:
 * pick a working directory and make a copy of the main script: `cp /opt/spqz/run.sh .`
 * the output directory (`results`) is going to be created in this working directory
