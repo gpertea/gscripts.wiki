@@ -32,9 +32,8 @@ If the tunnel started successfully then on your computer point your web browser 
 In the following instructions, the term _"local"_ refers to the computer you are physically in front of, the desktop/laptop where you can run a web browser comfortably and where you can also run a terminal with a ssh client or otherwise start a ssh tunnel, while the term _"remote"_ as employed below refers to the JHPCE cluster machines (compute, login or transfer nodes).
 
 ### Setup (only needed once)
-I tested this with module `conda_R/3.6.x` but with `conda_R/4.0.x` should work just the same.
 
-In a `qrsh` session , assuming `conda_R` module is already loaded, python should be version 3, so `jupyterlab` can be installed like this:
+In a `qrsh` session, load your `conda_R` module (e.g. `module load conda_R/4.1.x`), `jupyterlab` should be installed like this:
 ```
  pip install --user jupyterlab
 ```
